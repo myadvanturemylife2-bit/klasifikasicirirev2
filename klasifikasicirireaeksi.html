@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Reaksi Kimia - Interaktif</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f8f9fa; color: #333; }
+        .container { max-width: 850px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 25px; }
+        
+        .identity-box { display: flex; gap: 15px; margin-bottom: 30px; background: #f1f3f5; padding: 20px; border-radius: 10px; }
+        .identity-box div { flex: 1; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; }
+        input[type="text"] { width: 100%; padding: 12px; border: 1.5px solid #ced4da; border-radius: 6px; box-sizing: border-box; transition: 0.3s; }
+        input[type="text"]:focus { border-color: #4dabf7; outline: none; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #dee2e6; padding: 15px; text-align: left; }
+        th { background-color: #4dabf7; color: white; }
+        
+        .status-cell { width: 100px; text-align: center; font-weight: bold; }
+        .correct { color: #2f9e44; }
+        .wrong { color: #e03131; }
+
+        .button-group { margin-top: 30px; display: flex; gap: 10px; }
+        .btn { flex: 1; padding: 15px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-check { background-color: #f08c00; color: white; }
+        .btn-check:hover { background-color: #e67e22; }
+        .btn-send { background-color: #2f9e44; color: white; display: none; } 
+        .btn-send:hover { background-color: #2b8a3e; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🧪 Isilah Ciri Reaksi Kimia yang Sesuai!</h2>
+
+    <!-- Link Formspree Baru yang Telah Diperbarui -->
+    <form id="quizForm" action="https://formspree.io/f/xkoybywl" method="POST">
+        
+        <div class="identity-box">
+            <div>
+                <label>Nama Lengkap:</label>
+                <input type="text" name="Nama" id="studentName" placeholder="Ketik nama Anda..." required>
+            </div>
+            <div>
+                <label>Kelas:</label>
+                <input type="text" name="Kelas" id="studentClass" placeholder="Contoh: X-MIPA 1" required>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Peristiwa</th>
+                    <th>Ciri Reaksi Kimia (Ketik Jawaban)</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pagar besi berkarat</td>
+                    <td><input type="text" name="Jawaban_1" id="ans1" required></td>
+                    <td id="res1" class="status-cell"></td>
+                </tr>
+                <tr>
+                    <td>Adonan donat mengembang</td>
+                    <td><input type="text" name="Jawaban_2" id="ans2" required></td>
+                    <td id="res2" class="status-cell"></td>
+                </tr>
+                <tr>
+                    <td>Susu dicampur lemon</td>
+                    <td><input type="text" name="Jawaban_3" id="ans3" required></td>
+                    <td id="res3" class="status-cell"></td>
+                </tr>
+                <tr>
+                    <td>Kembang api dibakar</td>
+                    <td><input type="text" name="Jawaban_4" id="ans4" required></td>
+                    <td id="res4" class="status-cell"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Hidden input untuk skor akhir -->
+        <input type="hidden" name="Skor_Akhir" id="finalScore">
+
+        <div class="button-group">
+            <button type="button" class="btn btn-check" onclick="validateQuiz()">Cek Jawaban Saya</button>
+            <button type="submit" id="submitBtn" class="btn btn-send">Kirim Hasil ke Guru</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function validateQuiz() {
+        // Kunci Jawaban sesuai gambar image_91c65b.png
+        const answers = {
+            ans1: "perubahan warna",
+            ans2: "terbentuk gas",
+            ans3: "terbentuk endapan",
+            ans4: "perubahan energi"
+        };
+
+        let correctCount = 0;
+        let totalQuestions = 4;
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            let inputField = document.getElementById('ans' + i);
+            let resultCell = document.getElementById('res' + i);
+            let userAnswer = inputField.value.toLowerCase().trim();
+
+            if (userAnswer === answers['ans' + i]) {
+                resultCell.textContent = "✔ Benar";
+                resultCell.className = "status-cell correct";
+                correctCount++;
+            } else {
+                resultCell.textContent = "✘ Salah";
+                resultCell.className = "status-cell wrong";
+            }
+        }
+
+        // Simpan skor ke input agar masuk ke Formspree
+        document.getElementById('finalScore').value = correctCount + " dari " + totalQuestions;
+
+        // Tampilkan tombol kirim
+        document.getElementById('submitBtn').style.display = "block";
+        
+        alert("Pengecekan selesai! Skor Anda: " + correctCount + "/" + totalQuestions + "\nKlik 'Kirim Hasil' untuk mengirim ke guru.");
+    }
+</script>
+
+</body>
+</html>
